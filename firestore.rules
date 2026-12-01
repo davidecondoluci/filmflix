@@ -1,0 +1,35 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Profilo utente: users/{uid}
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['displayName', 'email', 'createdAt', 'updatedAt'])
+        && (!('displayName' in request.resource.data) || (request.resource.data.displayName is string && request.resource.data.displayName.size() <= 60));
+
+      // Wishlist personale: users/{uid}/wishlist/{movieId}
+      match /wishlist/{movieId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['movieId', 'title', 'posterPath', 'releaseDate', 'voteAverage', 'watched', 'addedAt', 'watchedAt'])
+          && request.resource.data.movieId is int
+          && string(request.resource.data.movieId) == movieId
+          && request.resource.data.title is string
+          && request.resource.data.title.size() <= 300
+          && request.resource.data.watched is bool;
+      }
+    }
+
+    // Tutto il resto è negato
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -24,3 +24,8 @@ dist-ssr
 *.sw?
 .env
 .vercel
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log

@@ -13,8 +13,7 @@
   font-family: "Outfit";
   src:
     url("/fonts/Outfit-Thin.woff2") format("woff2"),
-    url("/fonts/Outfit-Thin.woff") format("woff"),
-    url("/fonts/Outfit-Thin.ttf") format("truetype");
+    url("/fonts/Outfit-Thin.woff") format("woff");
   font-weight: 100;
   font-display: swap;
   font-style: normal;
@@ -23,8 +22,7 @@
   font-family: "Outfit";
   src:
     url("/fonts/Outfit-ExtraLight.woff2") format("woff2"),
-    url("/fonts/Outfit-ExtraLight.woff") format("woff"),
-    url("/fonts/Outfit-ExtraLight.ttf") format("truetype");
+    url("/fonts/Outfit-ExtraLight.woff") format("woff");
   font-weight: 200;
   font-display: swap;
   font-style: normal;
@@ -33,8 +31,7 @@
   font-family: "Outfit";
   src:
     url("/fonts/Outfit-Light.woff2") format("woff2"),
-    url("/fonts/Outfit-Light.woff") format("woff"),
-    url("/fonts/Outfit-Light.ttf") format("truetype");
+    url("/fonts/Outfit-Light.woff") format("woff");
   font-weight: 300;
   font-display: swap;
   font-style: normal;
@@ -43,8 +40,7 @@
   font-family: "Outfit";
   src:
     url("/fonts/Outfit-Regular.woff2") format("woff2"),
-    url("/fonts/Outfit-Regular.woff") format("woff"),
-    url("/fonts/Outfit-Regular.ttf") format("truetype");
+    url("/fonts/Outfit-Regular.woff") format("woff");
   font-weight: 400;
   font-display: swap;
   font-style: normal;
@@ -53,8 +49,7 @@
   font-family: "Outfit";
   src:
     url("/fonts/Outfit-Medium.woff2") format("woff2"),
-    url("/fonts/Outfit-Medium.woff") format("woff"),
-    url("/fonts/Outfit-Medium.ttf") format("truetype");
+    url("/fonts/Outfit-Medium.woff") format("woff");
   font-weight: 500;
   font-display: swap;
   font-style: normal;
@@ -63,8 +58,7 @@
   font-family: "Outfit";
   src:
     url("/fonts/Outfit-SemiBold.woff2") format("woff2"),
-    url("/fonts/Outfit-SemiBold.woff") format("woff"),
-    url("/fonts/Outfit-SemiBold.ttf") format("truetype");
+    url("/fonts/Outfit-SemiBold.woff") format("woff");
   font-weight: 600;
   font-display: swap;
   font-style: normal;
@@ -73,8 +67,7 @@
   font-family: "Outfit";
   src:
     url("/fonts/Outfit-Bold.woff2") format("woff2"),
-    url("/fonts/Outfit-Bold.woff") format("woff"),
-    url("/fonts/Outfit-Bold.ttf") format("truetype");
+    url("/fonts/Outfit-Bold.woff") format("woff");
   font-weight: 700;
   font-display: swap;
   font-style: normal;
@@ -83,8 +76,7 @@
   font-family: "Outfit";
   src:
     url("/fonts/Outfit-ExtraBold.woff2") format("woff2"),
-    url("/fonts/Outfit-ExtraBold.woff") format("woff"),
-    url("/fonts/Outfit-ExtraBold.ttf") format("truetype");
+    url("/fonts/Outfit-ExtraBold.woff") format("woff");
   font-weight: 800;
   font-display: swap;
   font-style: normal;
@@ -93,9 +85,28 @@
   font-family: "Outfit";
   src:
     url("/fonts/Outfit-Black.woff2") format("woff2"),
-    url("/fonts/Outfit-Black.woff") format("woff"),
-    url("/fonts/Outfit-Black.ttf") format("truetype");
+    url("/fonts/Outfit-Black.woff") format("woff");
   font-weight: 900;
   font-display: swap;
   font-style: normal;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white font-sans text-black antialiased;
+  }
+  ::selection {
+    @apply bg-purple text-white;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-purple);
+    outline-offset: 2px;
+  }
 }
